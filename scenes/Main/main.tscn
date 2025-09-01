@@ -1,0 +1,80 @@
+[gd_scene load_steps=6 format=3 uid="uid://u4bacnxrrr4o"]
+
+[ext_resource type="Script" uid="uid://b6hh2esnf04wb" path="res://scenes/Main/main.gd" id="1_8gcrf"]
+[ext_resource type="Texture2D" uid="uid://b4d85detqbh05" path="res://assets/backgrounds/game_background_3/game_background_3.1.png" id="1_br8qb"]
+[ext_resource type="FontFile" uid="uid://emcdoxstlh05" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_px18m"]
+[ext_resource type="AudioStream" uid="uid://rsudaqmu4hup" path="res://assets/sound/Farm Frolics.ogg" id="3_px18m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8gcrf"]
+font = ExtResource("2_px18m")
+font_size = 120
+outline_size = 7
+outline_color = Color(1, 0.176471, 0.0588235, 1)
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8gcrf")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_br8qb")
+expand_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.443137)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.0
+offset_top = -60.5
+offset_right = 341.0
+offset_bottom = 60.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "FOXY ANTICS"
+label_settings = SubResource("LabelSettings_8gcrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_px18m")
+autoplay = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 32
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 25
+theme_override_constants/v_separation = 12
+columns = 5

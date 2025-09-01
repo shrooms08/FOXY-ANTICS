@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnyrrwdwcn22r"]
+
+[ext_resource type="Script" uid="uid://cf3tc38wogejj" path="res://scenes/LifeTimer/life_timer.gd" id="1_hfk1b"]
+
+[node name="LifeTimer" type="Node"]
+script = ExtResource("1_hfk1b")

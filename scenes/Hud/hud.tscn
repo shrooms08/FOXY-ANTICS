@@ -1,0 +1,145 @@
+[gd_scene load_steps=5 format=3 uid="uid://c1xk1qgb84d6m"]
+
+[ext_resource type="LabelSettings" uid="uid://3y8sgxdepoj6" path="res://resources/ScoreDisplay_48.tres" id="1_jsgcn"]
+[ext_resource type="Script" uid="uid://ksknke46v7qu" path="res://scenes/Hud/hud.gd" id="1_w46js"]
+[ext_resource type="Texture2D" uid="uid://dos5j6w3xyuhy" path="res://assets/items/pixel heart 2.png" id="2_w46js"]
+[ext_resource type="LabelSettings" uid="uid://rfqnuj64e8av" path="res://resources/HudDisplay96.tres" id="4_t8qv1"]
+
+[node name="Hud" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w46js")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 0
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "00000"
+label_settings = ExtResource("1_jsgcn")
+
+[node name="HBHearts" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = -6
+
+[node name="H1" type="TextureRect" parent="MarginContainer/HBHearts"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("2_w46js")
+stretch_mode = 3
+
+[node name="H2" type="TextureRect" parent="MarginContainer/HBHearts"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("2_w46js")
+stretch_mode = 3
+
+[node name="H3" type="TextureRect" parent="MarginContainer/HBHearts"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("2_w46js")
+stretch_mode = 3
+
+[node name="H4" type="TextureRect" parent="MarginContainer/HBHearts"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("2_w46js")
+stretch_mode = 3
+
+[node name="H5" type="TextureRect" parent="MarginContainer/HBHearts"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("2_w46js")
+stretch_mode = 3
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.00775773, 6.10659e-07, 0.101065, 1)
+
+[node name="VBoxGameOver" type="VBoxContainer" parent="ColorRect"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -20.0
+offset_right = 44.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxGameOver"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GAMEOVER"
+label_settings = ExtResource("4_t8qv1")
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxGameOver"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Press Shoot"
+label_settings = ExtResource("1_jsgcn")
+
+[node name="VBoxComplete" type="VBoxContainer" parent="ColorRect"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -20.0
+offset_right = 44.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxComplete"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Level Complete"
+label_settings = ExtResource("4_t8qv1")
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxComplete"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Press Shoot"
+label_settings = ExtResource("1_jsgcn")
+
+[node name="CompleteTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="timeout" from="CompleteTimer" to="." method="_on_complete_timer_timeout"]

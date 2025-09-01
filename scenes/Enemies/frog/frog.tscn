@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3 uid="uid://08vhr2int62v"]
+
+[ext_resource type="PackedScene" uid="uid://d3c02dl3tlxew" path="res://scenes/Enemies/enemy_base.tscn" id="1_74pt3"]
+[ext_resource type="Texture2D" uid="uid://bdp02b4cm4wsm" path="res://assets/enemies/frog/frog_sheet.png" id="2_lulpm"]
+[ext_resource type="Script" uid="uid://3cchu4dnv7pf" path="res://scenes/Enemies/frog/frog.gd" id="2_w3svp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lulpm"]
+radius = 8.0
+height = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86llv"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(0, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h1rn"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(35, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1a0e"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(70, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bho57"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(105, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88u0u"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(140, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3svp"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(175, 0, 35, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tisdw"]
+atlas = ExtResource("2_lulpm")
+region = Rect2(210, 0, 35, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7cugu"]
+animations = [{
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_86llv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8h1rn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1a0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bho57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88u0u")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3svp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tisdw")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w3svp"]
+size = Vector2(19, 17)
+
+[node name="Frog" instance=ExtResource("1_74pt3")]
+script = ExtResource("2_w3svp")
+
+[node name="CollisionShape2D" parent="." index="0"]
+position = Vector2(-1, 0)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_lulpm")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_7cugu")
+animation = &"jump"
+autoplay = "idle"
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_w3svp")
+
+[node name="JumpTimer" type="Timer" parent="." index="4"]
+one_shot = true
+
+[connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]

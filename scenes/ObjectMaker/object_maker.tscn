@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://u01iyk34jvfy"]
+
+[ext_resource type="Script" uid="uid://dlpb5kwe0odio" path="res://scenes/ObjectMaker/object_maker.gd" id="1_hckni"]
+
+[node name="ObjectMaker" type="Node2D"]
+script = ExtResource("1_hckni")

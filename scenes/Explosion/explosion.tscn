@@ -1,0 +1,73 @@
+[gd_scene load_steps=13 format=3 uid="uid://bupr32sepj30y"]
+
+[ext_resource type="Texture2D" uid="uid://d8e7lrim1nvr" path="res://assets/explosion/enemy-deadth.png" id="1_hp214"]
+[ext_resource type="Script" uid="uid://df08h4edaerjd" path="res://scenes/Explosion/explosion.gd" id="2_ut8b0"]
+[ext_resource type="AudioStream" uid="uid://6qcl6p26efha" path="res://assets/sound/pickup3.ogg" id="3_bqmic"]
+[ext_resource type="AudioStream" uid="uid://77coq0ll0pwq" path="res://assets/sound/pickup5.ogg" id="4_xe0tb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ut8b0"]
+atlas = ExtResource("1_hp214")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85mv1"]
+atlas = ExtResource("1_hp214")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqmic"]
+atlas = ExtResource("1_hp214")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe0tb"]
+atlas = ExtResource("1_hp214")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0ihh"]
+atlas = ExtResource("1_hp214")
+region = Rect2(160, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brn0u"]
+atlas = ExtResource("1_hp214")
+region = Rect2(200, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t8rib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ut8b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85mv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bqmic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe0tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0ihh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brn0u")
+}],
+"loop": false,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_s0ihh"]
+streams_count = 2
+stream_0/stream = ExtResource("3_bqmic")
+stream_1/stream = ExtResource("4_xe0tb")
+
+[node name="Explosion" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_t8rib")
+autoplay = "default"
+frame = 5
+frame_progress = 1.0
+script = ExtResource("2_ut8b0")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_s0ihh")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

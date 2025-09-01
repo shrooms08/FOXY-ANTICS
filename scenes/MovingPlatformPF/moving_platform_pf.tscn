@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddjr4q8sibo56"]
+
+[ext_resource type="Texture2D" uid="uid://bx2j1c2wxpnej" path="res://assets/tiles/Terrain (16x16).png" id="1_3wni2"]
+[ext_resource type="Script" uid="uid://ciolx1j0iqkfe" path="res://scenes/MovingPlatformPF/moving_platform_pf.gd" id="1_jkfg0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkfg0"]
+size = Vector2(46, 6)
+
+[node name="MovingPlatformPf" type="PathFollow2D"]
+rotates = false
+script = ExtResource("1_jkfg0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3wni2")
+region_enabled = true
+region_rect = Rect2(0, 65, 47, 7)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D"]
+shape = SubResource("RectangleShape2D_jkfg0")

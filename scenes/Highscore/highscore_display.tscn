@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://cc5n5n3qkq2q6"]
+
+[ext_resource type="Script" uid="uid://d122nqluuxo74" path="res://scenes/Highscore/highscore_display.gd" id="1_kfxxh"]
+[ext_resource type="LabelSettings" uid="uid://cygk4yhwejogk" path="res://resources/highscore_display_24.tres" id="1_sbnkw"]
+
+[node name="HighscoreDisplay" type="VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_kfxxh")
+
+[node name="ScoreLabel" type="Label" parent="."]
+layout_mode = 2
+text = "00000"
+label_settings = ExtResource("1_sbnkw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DateLabel" type="Label" parent="."]
+layout_mode = 2
+text = "00-00-00"
+label_settings = ExtResource("1_sbnkw")
+horizontal_alignment = 1
+vertical_alignment = 1
